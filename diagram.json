@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "author": "Muhammad labib Al zuhry_49",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": -38.58,
+      "left": -5.03,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -22.8,
+      "left": -121,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": -42, "left": -63.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": -32.4,
+      "left": -92.2,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 121.4,
+      "left": -220.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 31.94,
+      "left": 115.43,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-ky-040", "id": "encoder1", "top": 174.5, "left": -279.2, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 230.4,
+      "left": -57.6,
+      "rotate": 180,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": -117.2, "left": 105.6, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 123.5, "left": 115, "attrs": {} },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -293.99,
+      "left": -172.37,
+      "attrs": { "size": "17" }
+    },
+    { "type": "wokwi-a4988", "id": "drv1", "top": -110.4, "left": -206.4, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 73.4,
+      "left": -220.8,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:4", "led2:A", "red", [ "h0" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:5", "led3:A", "yellow", [ "h0" ] ],
+    [ "led3:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:6", "led1:A", "green", [ "h0" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "btn2:2.r", "esp:GND.1", "black", [ "h29", "v67.4" ] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "oled1:VCC", "esp:3V3.1", "red", [ "v-19.2", "h0.15", "v-38.4", "h-153.55" ] ],
+    [ "oled1:SCL", "esp:1", "cyan", [ "v-19.2", "h-66.9", "v28.8" ] ],
+    [ "oled1:SDA", "esp:2", "violet", [ "h0.07", "v-9.6" ] ],
+    [ "encoder1:GND", "esp:GND.1", "black", [ "h144", "v0.8" ] ],
+    [ "encoder1:VCC", "esp:3V3.2", "red", [ "h134.4", "v-182" ] ],
+    [ "encoder1:SW", "esp:14", "purple", [ "h0" ] ],
+    [ "encoder1:DT", "esp:13", "magenta", [ "h0" ] ],
+    [ "encoder1:CLK", "esp:12", "yellow", [ "h0" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "servo1:PWM", "esp:42", "white", [ "h0", "v96.2" ] ],
+    [ "servo1:V+", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "servo1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "pot1:GND", "esp:GND.4", "black", [ "v0" ] ],
+    [ "pot1:VCC", "esp:3V3.1", "red", [ "v9.6", "h66.4", "v-230.4", "h-230.35" ] ],
+    [ "pot1:SIG", "esp:19", "green", [ "v9.6", "h-58", "v-28.8" ] ],
+    [ "btn2:1.r", "esp:3", "cyan", [ "h77", "v-28.8" ] ],
+    [ "bz1:2", "esp:7", "red", [ "v0" ] ],
+    [ "stepper1:A-", "drv1:2B", "yellow", [ "v0" ] ],
+    [ "stepper1:A+", "drv1:2A", "orange", [ "v0" ] ],
+    [ "stepper1:B+", "drv1:1A", "violet", [ "v48", "h-96.15" ] ],
+    [ "stepper1:B-", "drv1:1B", "gray", [ "v0" ] ],
+    [ "drv1:VDD", "esp:5V", "red", [ "h67.35", "v220.88" ] ],
+    [ "drv1:VMOT", "esp:5V", "red", [ "h67.35", "v288.08" ] ],
+    [ "drv1:GND.1", "esp:GND.2", "black", [ "v0.08", "h268.95" ] ],
+    [ "esp:GND.2", "drv1:ENABLE", "black", [ "v-86.4", "h-268.8", "v-9.6" ] ],
+    [ "drv1:RESET", "drv1:SLEEP", "green", [ "h0" ] ],
+    [ "drv1:STEP", "esp:15", "yellow", [ "h-9.6", "v76.8" ] ],
+    [ "esp:16", "drv1:DIR", "#8f4814", [ "h0" ] ],
+    [ "btn1:2.r", "esp:GND.1", "black", [ "h134.6", "v77" ] ],
+    [ "esp:8", "btn1:1.r", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
